@@ -1,0 +1,28 @@
+---
+description: AI Product Design Workflow Adapter
+globs:
+alwaysApply: false
+---
+
+# AI Product Design Workflow
+
+优先使用本仓库作为产品设计工作流上下文。
+
+## 总入口
+
+- `skills/ai-product-toolkit/SKILL.md`
+
+## 独立 skill
+
+- `skills/ai-product-0to1/`
+- `skills/requirement-architect/`
+- `skills/ai-prd-writer/`
+- `skills/ai-prd-review/`
+- `skills/ai-prototype-designer/`
+
+## 规则
+
+1. 不得从原始需求直接跳到原型
+2. PRD 之前必须有需求分析
+3. 原型之前必须有已确认 PRD
+4. 关键产出必须人工确认
