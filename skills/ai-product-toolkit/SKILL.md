@@ -1,6 +1,6 @@
 ---
 name: ai-product-toolkit
-description: AI产品设计技能包。统一调度 0-1 AI 产品需求分析、已有产品需求分析、PRD 撰写、PRD 检查、原型输出，并负责上下游结果衔接、人工补充后的续跑，以及关键阶段的人审闸门。当用户提到产品设计、AI产品、0-1分析、需求分析、写PRD、评审PRD、出原型、先分析再出PRD再出原型、产品需求定义包、PRD输入数据包时使用。
+description: AI产品设计技能包。统一调度 0-1 AI 产品需求分析、已有产品需求分析、PRD 撰写、PRD 检查、原型输出、WBS拆解、人天评估和费用评估，并负责上下游结果衔接、人工补充后的续跑，以及关键阶段的人审闸门。当用户提到产品设计、AI产品、0-1分析、需求分析、写PRD、评审PRD、出原型、WBS、人天估算、费用评估、项目报价、先分析再出PRD再做评估时使用。
 ---
 
 # AI 产品设计技能包
@@ -22,7 +22,7 @@ description: AI产品设计技能包。统一调度 0-1 AI 产品需求分析、
 
 ## 一、技能包包含什么
 
-本技能包统一编排以下 5 个专业 Skill：
+本技能包统一编排以下 6 个专业 Skill：
 
 1. `ai-product-0to1`
    位置：`../ai-product-0to1/SKILL.md`
@@ -44,7 +44,11 @@ description: AI产品设计技能包。统一调度 0-1 AI 产品需求分析、
    位置：`../ai-prototype-designer/SKILL.md`
    用途：基于已确认 PRD 输出页面原型方案、主流程和关键交互
 
-本技能包还自带 3 类共享资源：
+6. `project-estimation-planner`
+   位置：`project-estimation-planner/SKILL.md`
+   用途：基于已确认 PRD 或已锁定版本范围，输出可直接使用的 Excel 估算文件，包含 WBS 拆解、人天评估、费用评估和排期建议
+
+本技能包还自带 2 类共享资源：
 
 1. `shared/`
    统一 schema、术语、质量标准、阶段闸门、行业知识
@@ -71,9 +75,10 @@ description: AI产品设计技能包。统一调度 0-1 AI 产品需求分析、
 → 人工确认
 → PRD 检查
 → 人工确认
+→ 项目评估（按需）
 → 如涉及指标/看板/外部取数：数据资料确认
 → 如用户已确认真实数据资料：指标与数据源约束表
-→ 原型输出
+→ 原型输出（按需）
 ```
 
 补充规则：
@@ -119,6 +124,7 @@ description: AI产品设计技能包。统一调度 0-1 AI 产品需求分析、
 - 只影响分析结论：更新分析结果和 PRD 输入数据包
 - 只影响 PRD 某部分：局部更新 PRD
 - 只影响页面结构或交互：重开原型阶段
+- 只影响工作量、岗位投入或报价：局部更新 WBS、人天和费用评估
 - 影响产品方向：回退到需求分析阶段重新收敛
 
 更新时必须明确：
@@ -135,7 +141,8 @@ description: AI产品设计技能包。统一调度 0-1 AI 产品需求分析、
 1. 产品需求定义包
 2. PRD 文档
 3. PRD 检查报告
-4. 原型方案
+4. 项目估算结果
+5. 原型方案
 
 闸门规则见：
 
@@ -286,11 +293,37 @@ requirement-architect
 
 不得无理由整份重写。
 
+### 情况 I：用户已经有已确认 PRD，希望做 WBS / 人天 / 费用评估
+
+调用：`project-estimation-planner`
+
+前提：
+
+- PRD 已确认，或至少本期范围已经锁定
+- 若 PRD 尚未确认：先调用 `ai-prd-review`
+
+### 情况 J：用户要求“先分析再出 PRD 再做项目评估”
+
+按以下顺序执行：
+
+```text
+需求分析
+→ 产品需求定义包
+→ 人工确认
+→ ai-prd-writer
+→ PRD 文档
+→ 人工确认
+→ ai-prd-review
+→ PRD 检查报告
+→ 人工确认
+→ project-estimation-planner
+```
+
 ---
 
 ## 四、标准交付物
 
-本技能包统一管理 7 份交付物：
+本技能包统一管理 11 份交付物：
 
 ### 1. 产品需求定义包
 
@@ -335,6 +368,26 @@ requirement-architect
 
 模板见：`templates/metric-data-source-constraint-template.md`
 
+### 8. WBS 拆解表
+
+由 `project-estimation-planner` 负责产出。
+字段标准见：`shared/project-estimation-schema.md`
+
+### 9. 人天评估表
+
+由 `project-estimation-planner` 负责产出。
+字段标准见：`shared/project-estimation-schema.md`
+
+### 10. 费用评估表
+
+由 `project-estimation-planner` 负责产出。
+字段标准见：`shared/project-estimation-schema.md`
+
+### 11. 项目估算 Excel 工作簿
+
+由 `project-estimation-planner` 负责产出。
+默认应为一个可直接交付的 `.xlsx` 文件，结构说明见：`templates/project-estimation-template.md`
+
 ---
 
 ## 五、最小输入检查
@@ -375,6 +428,21 @@ requirement-architect
 4. 指标是否可进入 P0 原型
 5. 不可得指标如何降级展示
 
+在把内容交给 `project-estimation-planner` 前，至少确认以下信息：
+
+1. 已确认 PRD 或至少已锁定本期版本范围
+2. P0 功能范围
+3. 核心模块 / 页面 / 流程
+4. 关键接口、数据或外部系统依赖
+5. 需要参与的岗位范围
+6. 是否有上线节点、预算约束或报价口径要求
+
+规则：
+
+- 缺少 1 或 2：不得输出正式精估，只能做粗估并标记 `【估算假设】`
+- 缺少 3 或 4：可以继续，但必须把估算风险显式抬高
+- 缺少 5 或 6：可按默认岗位和中位单价继续估算
+
 ---
 
 ## 六、阶段闸门规则
@@ -404,6 +472,7 @@ requirement-architect
 未确认时：
 
 - 不得进入 PRD 检查通过态
+- 不得进入项目评估
 - 不得进入原型输出
 
 ### Gate 3：PRD 检查确认
@@ -415,6 +484,7 @@ requirement-architect
 
 未确认时：
 
+- 不得进入项目评估
 - 不得进入原型输出
 
 ### Gate 3.5：指标数据约束确认（按需）
@@ -437,7 +507,20 @@ requirement-architect
 - 不得在原型中把未确认指标画成确定数值
 - 只能输出数据资料确认清单或基于 PRD 的预评估草稿
 
-### Gate 4：原型确认
+### Gate 4：项目评估确认
+
+确认对象：
+
+- WBS 粒度是否够执行
+- 人天口径是否被接受
+- 费用口径是否被接受
+- 风险缓冲是否被接受
+
+未确认时：
+
+- 不得把估算结果当成正式承诺版排期或报价
+
+### Gate 5：原型确认
 
 确认对象：
 
@@ -504,6 +587,15 @@ requirement-architect
 4. `shared/quality-standards.md`
 5. 如果涉及指标、看板、报表、排行、评分或外部取数，先读 `templates/metric-data-source-constraint-template.md`，并确认用户已提供真实数据资料
 
+### 当你要做项目估算时
+
+先读：
+
+1. `project-estimation-planner/SKILL.md`
+2. `shared/project-estimation-schema.md`
+3. `templates/project-estimation-template.md`
+4. `shared/quality-standards.md`
+
 ---
 
 ## 八、常用执行模式
@@ -519,6 +611,7 @@ requirement-architect
 → 人工确认
 → PRD 检查报告
 → 人工确认
+→ 项目估算（可选）
 → 原型方案
 ```
 
@@ -529,6 +622,7 @@ requirement-architect
 只做已有产品需求分析
 只写 PRD
 只做 PRD 检查
+只做项目估算
 只出原型
 ```
 

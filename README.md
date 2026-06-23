@@ -6,6 +6,7 @@
 - 已有产品需求分析 / 临时需求评估
 - PRD 撰写
 - PRD 检查
+- WBS / 人天 / 费用评估
 - 原型输出
 - 总控编排 + 独立调用
 - 关键产出的人审闸门
@@ -19,6 +20,7 @@
 | `requirement-architect` | 已有产品 / 临时需求分析与评估 | 是 |
 | `ai-prd-writer` | PRD 撰写 | 是 |
 | `ai-prd-review` | PRD 检查 | 是 |
+| `project-estimation-planner` | 基于 PRD 生成 Excel 版 WBS / 人天 / 费用估算 | 是 |
 | `ai-prototype-designer` | 原型输出 | 是 |
 
 ## 推荐使用方式
@@ -34,6 +36,7 @@
 → 人工确认
 → PRD 检查
 → 人工确认
+→ 项目估算（Excel）
 → 原型输出
 ```
 
@@ -43,6 +46,7 @@
 - 只做已有需求评估：`skills/requirement-architect/`
 - 只写 PRD：`skills/ai-prd-writer/`
 - 只做 PRD 检查：`skills/ai-prd-review/`
+- 只做项目估算：`skills/ai-product-toolkit/project-estimation-planner/`
 - 只出原型：`skills/ai-prototype-designer/`
 
 ## 仓库结构
@@ -52,6 +56,7 @@ ai-product-design/
 ├── README.md
 ├── skills/
 │   ├── ai-product-toolkit/
+│   │   └── project-estimation-planner/
 │   ├── ai-product-0to1/
 │   ├── requirement-architect/
 │   ├── ai-prd-writer/
@@ -98,6 +103,13 @@ ai-product-design/
 适配文件目录见：
 
 - [adapters](./adapters)
+
+## 项目估算 Excel 化
+
+`project-estimation-planner` 支持两种模式：
+
+- 生成空白但带公式和结构的 Excel 工作簿
+- 读取 Markdown PRD，自动生成第一版 Excel 估算表
 
 ## 说明
 
