@@ -1,5 +1,7 @@
 .DS_Store
 handoff-log.md
+__pycache__/
+*.pyc
 
 # Local working documents, not part of the public skill pack
 PRD-车企录音AI质检SaaS平台.md
